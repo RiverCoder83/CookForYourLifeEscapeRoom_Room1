@@ -1,3 +1,3 @@
 # CookForYourLifeEscapeRoom_Room1
 
-Escape room made for Computer Science 4, featuring four rooms where the user has to cook a dish for Gordon Ramsay. Will they succeed? Or will Gordon fire them?
+Escape room made for Computer Science 4. Created an interactive HTML escape room with a heavy emphasis on implementing complex JS features.
