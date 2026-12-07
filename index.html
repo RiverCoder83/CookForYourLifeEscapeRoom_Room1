@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cook! For! Your! LIFE!!! Room 1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="leftSide" class="">
+      <div id="topRow" class="white">
+        <div id="carrot box" class="white box">
+          <img id="carrot" class="clickable" src="images/carrot.png" onclick="selectFood(this)">
+        </div>
+        <div id="pepperoni box" class="white box">
+          <img id="pepperoni" class="clickable" src="images/pepperoni.png" onclick="selectFood(this)">
+        </div>
+        <div id="tomato box" class="white box">
+          <img id="tomato" class="clickable" src="images/tomato.png" onclick="selectFood(this)">
+        </div>
+        <div id="cheese slice box" class="white box">
+          <img id="cheese slice" class="clickable" src="images/cheeseSlice.png" onclick="selectFood(this)">
+        </div>
+        <div id="bun box" class="white box">
+          <img id="bun" class="clickable" src="images/burgerBun.png" onclick="selectFood(this)">
+        </div>
+        <div id="bread box" class="white box">
+          <img id="bread" class="clickable" src="images/breadSlice.png" onclick="selectFood(this)">
+        </div>
+        <div id="lettuce box" class="white box">
+          <img id="lettuce" class="clickable" src="images/lettuce.png" onclick="selectFood(this)">
+        </div>
+        <div id="cheese wedge box" class="white box">
+          <img id="cheese wedge" class="clickable" src="images/cheeseWedge.png" onclick="selectFood(this)">
+        </div>
+        <div id="pepper box" class="white box">
+          <img id="pepper" class="clickable" src="images/pepper.png" onclick="selectFood(this)">
+        </div>
+        <div id="chili box" class="white box">
+          <img id="chili" class="clickable" src="images/chili.png" onclick="selectFood(this)">
+        </div>
+        <div id="chicken box" class="white box">
+          <img id="chicken" class="clickable" src="images/rawchicken.png" onclick="selectFood(this)">
+        </div>
+        <div id="bagel box" class="white box">
+          <img id="bagel" class="clickable" src="images/bagel.png" onclick="selectFood(this)">
+        </div>
+      </div>
+      <div id="bottomRow" class="">
+        <img id="submit" class="red" src="images/submit.webp" onclick="submit()">
+        <img id="lock" class="white" src="images/lock.jpg" onclick="showRiddleTwoModal()">
+      </div>
+    </div>
+    <div id="rightSide" class="transparent-beige center-content">
+      <b><p id="riddle">RIDDLE 1:</p></b>
+        <br>
+        <p id="tomatoRiddle">First, choose the ingredient that can make a good sauce or soup.</p>
+        <br><br>
+        <p id="cheeseRiddle">Second, choose the slice that is not next to something red.</p>
+        <br><br>
+        <p id="bunRiddle">Third, choose the bread that is not typically toasted.</p>
+        <br><br>
+        <p id="selections">When you've made three selections, click the submit button to unlock the second riddle.</p>
+    </div>
+  </body>
+
+    <div class="center-content" id="dialogueModal">
+      <span id="close" class="close" onclick="hideDialogue()">&times;</span>
+      <div id ="dialogueBox" class="beige">
+        <div id ="dialogueTop">
+          <div id="dialogueTextBox">
+            <b><p1 id="name">
+              GORDON RAMSAY
+            </p1></b>
+            <br>
+            <p1 id="dialogueText">
+              Welcome back to work, you stupid donkey.
+            </p1>
+          </div>
+          <div id="dialoguePortraitBox" class="center-content">
+            <img id="portrait" src="images/ramsayboi.jpg">
+          </div>
+        </div>
+        <div id ="dialogueBottom">
+          <img id="goBack" class="clickable" src="images/goBackDialogue.svg" onclick="goBackDialogue()">
+          <img id="advance" class="clickable" src="images/advanceDialogue.svg" onclick="advanceDialogue()">
+        </div>
+      </div>
+    </div>
+
+    <div class="center-content" id="riddleTwoModal">
+      <div class="white box">
+        <label for="riddleTwoAnswer">What dish does Gordon want? (You donkey)</label>
+        <input type="text" id="riddleTwoAnswer" name="riddleTwoAnswer" autocomplete="off">
+        <br><br>
+        <input type="submit" value="Submit" onclick="riddleTwoSubmit()">
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
