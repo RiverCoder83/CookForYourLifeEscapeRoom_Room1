@@ -305,5 +305,5 @@ function endingDialogue() {
 }
 
 function nextEscapeRoomPage() {
-  window.location.href = "https://htw9wh.csb.app/";
+  window.location.href = "https://mina-cooper.github.io/EscapeRoom-Room2/";
 }
