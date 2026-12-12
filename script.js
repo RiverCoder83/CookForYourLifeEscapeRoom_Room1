@@ -23,6 +23,8 @@ dialogue = [
   "Alright, time to prepare the ingredients! ...Wait a second.",
   "Why are these instructions written in code?",
   "Dang it, Gordon!",
+  "Working for this guy is the worst.",
+  "I wish he'd stop bossing me around...",
   "",
 ];
 currentLine = 0;
@@ -38,7 +40,7 @@ foods = [
   document.getElementById("bun"),
   document.getElementById("bread"),
   document.getElementById("lettuce"),
-  document.getElementById("cheese wedge"),
+  document.getElementById("pickles"),
   document.getElementById("pepper"),
   document.getElementById("chili"),
   document.getElementById("chicken"),
@@ -52,7 +54,7 @@ foodDivs = [
   document.getElementById("bun box"),
   document.getElementById("bread box"),
   document.getElementById("lettuce box"),
-  document.getElementById("cheese wedge box"),
+  document.getElementById("pickles box"),
   document.getElementById("pepper box"),
   document.getElementById("chili box"),
   document.getElementById("chicken box"),
@@ -63,7 +65,6 @@ submitButton = document.getElementById("submit");
 correct = new Audio("audio/correct.wav");
 incorrect = new Audio("audio/incorrect.wav");
 suspense = new Audio("audio/dundundun.wav");
-error = new Audio("audio/error.wav");
 click = new Audio("audio/click.wav");
 
 function startEscapeRoom() {
@@ -131,6 +132,9 @@ function selectFood(food) {
 }
 
 function submit() {
+  if (!submitButton.classList.contains("lime")) {
+    return;
+  }
   incorrect.load();
   correct.load();
   click.load();
@@ -171,13 +175,13 @@ function submit() {
         document.getElementById("cheese slice box").classList.contains("white")
       ) {
         hint(
-          "I love this book of riddles. I am flat, and I smell, but have no nose... I could go for a slice of that right now, actually."
+          "'You see me on nachos, pasta, and pizza. I am smelly and flat. What am I?' Gosh, I love this book of riddles."
         );
       } else if (
         document.getElementById("bun box").classList.contains("white")
       ) {
         hint(
-          "Sesame seeds don't belong in toasters. Man, I love talking to myself."
+          "Sesame seeds and butter do NOT mix. Man, I love talking to myself."
         );
       }
     } else {
@@ -245,15 +249,12 @@ function reset() {
 }
 
 function showRiddleTwoModal() {
-  click.load();
-  click.play();
-  error.load();
   if (document.getElementById("lock").src.match("images/unlocked.png")) {
+    click.load();
+    click.play();
     document.getElementById("riddleTwoModal").style.display = "flex";
     document.getElementById("bottomRow").style.display = "none";
     document.getElementById("rightSide").style.display = "none";
-  } else {
-    error.play();
   }
 }
 
